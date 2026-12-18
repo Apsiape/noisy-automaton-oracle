@@ -1,0 +1,29 @@
+{
+  "spec_version": 1,
+  "texlive_version": "2025",
+  "process": {
+    "compiler": "pdflatex"
+  },
+  "sources": [
+    {
+      "filename": "main.tex",
+      "usage": "toplevel"
+    },
+    {
+      "filename": "abstract.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/checks.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/checks.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/verification.py",
+      "usage": "ignore"
+    }
+  ]
+}

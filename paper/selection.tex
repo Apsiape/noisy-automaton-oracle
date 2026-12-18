@@ -1,0 +1,167 @@
+\section{The probability of a restart}\label{select}
+
+The program moves one logical step toward increasing \(a\) per tick,
+in addition to the common drift. At an offset it reads the predecessor
+line in direction \(u\). If the local predecessor clock is blank, decode
+the local predecessor seed bits as one letter. Otherwise apply the
+local rule of \(G\) to the predecessor line. Vote on this result in
+the ordinary way. This finishes the local instructions.
+
+In the analysis at date \(t\) put
+\[
+ L=\lstar t,\qquad D_t=\lceil L^{3/2}\rceil,\qquad
+ \Lambda=\log\log t,\qquad \Gamma=\log\Lambda.
+\]
+Only the iterated logarithm uses base two by convention. None of these
+quantities occurs in the rule. Trace a fixed finite set of program
+observations back \(D_t\) dates, allowing the whole \(u,z\) dependency
+cone at each date. A bounded change of the starting dates is harmless.
+
+\begin{prop}[The blank indicator]\label{commands}
+With probability tending to one, at every good clock query in these
+cones the blank indicator equals
+\begin{equation}\label{command}
+                       \1\{U<1/L\},
+\end{equation}
+where \(U\) is the ideal binary word read as a number at the clock
+position then being visited. Along each passing line these comparison
+commands are independent Bernoulli variables with parameter \(1/L\).
+\end{prop}
+\begin{proof}
+The axes \(u,z\) change neither the \(B\) index nor its parity class
+within a cone. Only a bounded number of words per date are needed.
+Likewise the ideal partition and trials for one such query are shared
+over its \(u,z\) cone. The number of individual physical roots is
+polynomial in \(L\). We count the latter separately when using
+Proposition~\ref{old}.
+
+For a sufficiently large fixed integer \(J\) discard the band
+\begin{equation}\label{band}
+                \frac1{L+J}\le U\le\frac1{L-J}.
+\end{equation}
+Its width is \(2J/(L^2-J^2)\), so the total cost is \(O(J/\sqrt L)\).
+For fixed \(i\) and \(c>0\),
+\(\lstar((\log^{(i)}t)^c)=L+O_{i,c}(1)\), where the superscript denotes
+ordinary iteration. Indeed for large arguments a fixed positive power
+lies between a logarithm and an exponential. Choose \(J\) larger than
+the finitely many additive errors here and in \eqref{tower}, including
+rounding.
+
+\paragraph{Above the band.}
+Give the tape test
+\[
+                   m_0=\lfloor c_3\log\Gamma\rfloor
+\]
+steps, with \(c_3>0\) sufficiently small. This expression uses four
+logarithms of \(t\). On the schedule without earlier success the test
+index reaches at least \(L-J+1\). Since \(U>1/(L-J)\), the gap
+between adjacent reciprocals exceeds the binary truncation error at
+that index for all large \(t\). A guarded tape of age \(m_0\) therefore
+accepts. Conditional on the word, the probability of this exact age
+and guard is
+\[
+           2^{-m_0-1}\,2^{-(4m_0+5)}=2^{-5m_0-6}
+             \ \ge\ \Gamma^{-1/4}
+\]
+eventually. With probability of failure \(O(e^{-c\Gamma^{1/4}})\)
+both ends of the slab are within \(\lceil\sqrt\Gamma\rceil\) steps,
+by independence over \(y\). The marker ages needed for the search
+are at most \(\Lambda^2\) except for a polynomial times
+\(2^{-\lfloor\Lambda^2\rfloor}\), by the geometric tail.
+
+Given height \(h=O(\sqrt\Gamma)\), a block of \(2^h\) noncandidates
+followed by a candidate certifies an accepted edge. Its probability
+is \((1-2^{-h})^{2^h}2^{-h}\ge c_4 2^{-h}\).
+Search on both sides to distance \(W=\lceil\Lambda^{1/4}\rceil\).
+Split each search into a fixed number of subintervals, enough for the
+two ends and preceding witnesses, and use disjoint blocks in each.
+The probability of missing a needed edge is at most
+\[
+                 C\exp(-cW/2^{2h}).
+\]
+Here \(2^h=\Lambda^{o(1)}\). All these failure probabilities decay
+faster than every inverse power of \(L\). The rectangle has volume at
+most \(C\Lambda^{3/4}\), and the directed calculations have depth
+polynomial in \(\Lambda\). This depth counts local machine steps up to
+the marker ages actually encountered, even when the test under way
+would require a much longer wait to finish.
+
+Take \(N=\lfloor(\log t)^\delta\rfloor\) for \(0<\delta<\eta\) in
+\eqref{window}. The required depths are \(o(N)\). In the recent interval
+of length \(N\) there are at least \(N/3\) usable ideal trials after
+settling. Conditional on the geometry these are independent, with
+success probability \(p^{\mathrm{volume}}\). The logarithm of the
+expected number of successes is at least
+\[
+                    \delta\Lambda-O(\Lambda^{3/4})-O(1).
+\]
+The probability of no success is bounded by the exponential of minus
+that expectation. The cones needed for the successful write and
+subsequent persistence, including all compared votes, fit in radius
+\(O(N)\) plus the directed depths. Apply Lemma~\ref{fill}. At the
+queries the good sites are occupied with their intended labels.
+
+\paragraph{Below the band.}
+Set
+\[
+ k=\lceil(\log t)^4\rceil,\qquad
+ s_0=\lceil C_5\Lambda^4\rceil,\qquad l=\lfloor s_0/4\rfloor.
+\]
+For large \(t\), \(2^l>2k+2\). In the required region within \(O(s_0)\)
+steps of each query, all relevant vertical tests have marker age at
+most \(\Lambda^2\) except with probability bounded by a polynomial
+in \(s_0,L\) times \(2^{-\lfloor\Lambda^2\rfloor}\). Every completed
+comparison there has index at most \(L+J\), hence rejects. Occupation
+walks keep the tape origin \(v\) fixed. Only the result at that origin
+is needed, regardless of other origins visited inside a tape calculation.
+Thus there are no vertical cuts on these good evaluations.
+
+At the good evaluations needed for the last \(s_0+2\) steps, a loss
+among \(s_0\) successive downward reads forces the local upward register
+\(A\) in \eqref{sweeps} false. Indeed follow its recurrence until the
+loss, using absence of intervening cuts and the look-ahead in \(w\).
+At each step a healthy facet passes the forced value. The probability
+of all wins is \(p^{s_0}\) per prescribed evaluation. A polynomial
+in \(s_0,L\) evaluations suffices. The extra \(O(s_0)\) steps and
+vertical test depths still fit in \eqref{window}. This is why
+\eqref{gate} includes \(A\) even when the full column and horizontal
+sweeps have arbitrary contents.
+
+Suppose a good query were occupied. It is live in the private-only
+recursion. In its history choose a comparison-healthy facet whenever
+the point is comparison-good, and a private-only healthy facet elsewhere.
+The former is also private-only healthy. A birth at a recent good point
+would need a voting facet meeting the comparison-healthy one, where
+the request is forced false. Thus every recent witness step is a
+persistence back to another good point. The direct vertical comparison
+forces both vertical links open there. The age is at least \(s_0\)
+and the walk tree contains \(l\) consecutive vertical digits.
+
+For ages between \(s_0\) and \(k\), use Proposition~\ref{old} with
+\((s,T)=(s_0,k)\). For older histories use \((s,T)=(k,t)\) with
+the \emph{same} short vertical interval. It satisfies \eqref{record}
+in both cases. The two bounds have respective logarithms at most
+\[
+             O(\Lambda)-c\Lambda^2,\qquad
+             O(\log t)-c'(\log t)^2.
+\]
+Both absorb the union over physical roots. Only the short recent
+interval used the ordered sources. The much longer test at depth
+\(k\) used stored labels and the unconditional terminal-date estimate.
+Thus good queries below the band are blank with the asserted probability.
+
+Together the two cases prove \eqref{command}, including the separate
+cost of the source coupling. Successive clock positions along a passing
+line have distinct \(a\) indices, so their comparison words are
+independent. This is the independence assertion in the proposition.
+\end{proof}
+
+\paragraph{Fixing the parameters.}
+Fix \(G\), its seed decoder and the finite geometry. Take \(b_V\ge2\)
+large enough for \eqref{square}. Adding parallel lottery tracks changes
+no offsets. Fix the input bounds for Lemma~\ref{sparse} including the
+proposal comparisons, and take its tolerance to give single-point bad
+probability strictly below \(1/8\). Finally take positive rationals
+\(q,\xi\) sufficiently small for Lemmas~\ref{ordering}, \ref{surface}
+and~\ref{sparse}, including the union over the now fixed number of
+sources. All choices are constant in time.

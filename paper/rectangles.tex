@@ -1,0 +1,195 @@
+\section{A clock made of random rectangles}\label{clock}
+
+The clock at a site has two possible readings. A blank tells the passing
+line to load its input. An occupied site carries a label describing its
+place in a rectangle. First we specify the calculations producing the
+intended geometry, then the rule for occupying it.
+
+Each arrow in a directed calculation uses one tick. Static inputs in
+the ideal description do not vary along the drift. A value with a
+finite acyclic evaluation therefore settles after the depth of that
+evaluation from arbitrary old work. At a good site the same induction
+works using a healthy facet at each step. If one argument forces the
+value of an AND, an OR or a conditional, it suffices to follow the
+forcing inputs. In particular the circuit need not detect its own
+settling time.
+
+\subsection{A vertical cut determined by a finite calculation}
+
+Fix \(a,y\). At coordinate \(r\) let \(m\) be the backward distance,
+including zero, to the nearest \(C=1\). On such a marker initialize
+an entire row over \(v\) with the tracks \(D,B\). At a continuation
+perform one line-automaton step from the preceding \(r\) slice.
+The ideal calculation has thus performed \(m\) steps. A \(D=1\)
+starts a tape head. Require this marker at the queried \(v\), and
+exclude every other \(D=1\) within \(2m+2\) positions on either side.
+For the right exclusion, initialize a flag with the OR of the first
+two markers strictly to the right. At a continuation take the OR of
+those two markers and the preceding slice's flag two places to the
+right. Reflect for the left exclusion. Store the central marker on
+an immutable track.
+
+This guard lets a radius-one machine started at \(v\) run in isolation.
+Use finite tracks for the head, tape, immutable input and a persistent
+acceptance flag at the origin. Resolve head collisions by any fixed local
+convention. Even at an unguarded origin the whole work row since the
+last \(C\) marker has a determinate finite evaluation.
+
+Write \(U=.B(v)B(v+1)\cdots\) in binary, using logical spacing.
+This is uniform on \([0,1]\). Define \(T(0)=1\), \(T(j+1)=2^{T(j)}\).
+For each \(j=2,3,\ldots\), wait at least \(T(j)\) steps, then test
+whether the first \(j\) binary digits of \(U\), followed by zeros,
+give a number strictly greater than \(1/j\). Accept permanently at
+the first success. To implement the waits, build unary strings of
+successive exponential lengths by using a binary counter of the
+preceding length and appending one stroke per count. Returning to the
+origin between stages and doing the integer comparisons costs at most
+a fixed polynomial in the last length. Pad the comparisons to have
+input-independent duration until acceptance. Thus on the schedule
+without acceptance the greatest index tested by step \(m\) is
+\begin{equation}\label{tower}
+                       \lstar m+O(1),
+\end{equation}
+where the iterated binary logarithm stops at 1. The lower bound follows
+by fitting a polynomial in a tower below a tower a bounded number of
+levels higher. The machine uses space on the lattice, with a fixed
+alphabet at each site.
+
+Cut immediately below \(y\) exactly when both the guard and acceptance
+hold. Given the word, for every \(U>0\) some finite test accepts, and
+a sufficiently long run with an isolated head has positive probability.
+The \(C,D\) indices give independent identically distributed cut
+indicators over \(y\) conditional on the word. The cuts are shared over
+\(x,w,u,z\) in the logical coset. Thus the slab containing a specified
+row has finite height almost surely.
+
+\subsection{Horizontal edges and a certificate of width}
+
+In a slab of height \(h\) a column is a candidate if every one of its
+\(P\) bits is one. Compute this AND upwards from the bottom and copy
+the completed result down. A candidate becomes a left edge when the
+previous candidate is at least \(2^h\) columns away. Independent
+columns with success probability \(2^{-h}\) produce such edges infinitely
+often in both directions almost surely. Each rectangle ends immediately
+before the next left edge.
+
+A column of \(h\) digits counts distance from the most recent candidate,
+saturating at \(2^h-1\). A candidate sets its own digits to zero.
+Otherwise increment the preceding column unless saturated, with least
+significant digit at the bottom, carry one into the bottom and carry
+propagating past ones. Compute saturation by an upward all-ones test and
+a downward copy. At a candidate test saturation of the \emph{preceding}
+column. For a gap \(g\) its value is \(\min(g-1,2^h-1)\), so this
+implements the stated edge rule. Broadcast the decision in the column.
+A second counter works the same way, resetting only at accepted edges.
+
+These are directed nearest-column calculations. Digits use saturation
+from the preceding column, and saturation uses the finished digits in
+the current one. A reset fixes its digits without reading earlier digits.
+For any finite range it suffices to locate an earlier accepted edge,
+its preceding candidate, and the next edge needed on the right. Each
+step across a column uses a bounded number of vertical sweeps. With
+these witnesses the depth is polynomial in height, search distances
+and the depths of the cut calculations.
+
+A label stores the four link flags, a digit of the second counter, and
+the auxiliary bits for the following checks.
+\begin{itemize}
+\item Close vertical links at cuts and horizontal links between
+rectangles. Require reciprocity across every open link. Across such a
+link the two perpendicular flags must agree at the two sites.
+\item A closed left link requires digit zero and a closed right link
+requires digit one. The true counter obeys the latter requirement
+because successive accepted edges are at least \(2^h\) apart.
+\item For a step right within a rectangle, store a hold flag, constant
+up the column, and the digit expected on the right. On hold the digit
+is unchanged. Otherwise for digit \(b\), expected digit \(b'\) and
+incoming and outgoing carries \(c,c'\), require
+\(b+c=b'+2c'\). Require carry one at the true bottom on addition and
+match carries across open vertical links. Compare the expected digit
+with the neighbor across the open right link.
+\end{itemize}
+All checks are on a single label or a pair, in either orientation.
+Fix unused bits by convention in the intended labels. The true counter
+holds at saturation. In checking a stored history we allow a hold at
+any value.
+
+\begin{lem}[Width from a subcolumn]
+On a strip\label{width} of \(l\) consecutive digits with the indicated checks, a
+closed left end and a closed right end require at least \(2^l\) columns,
+even if the bottom carry of the strip is unknown.
+\end{lem}
+\begin{proof}
+Multiply the addition equations by successive powers of two and sum.
+The next word equals the current word plus the incoming carry modulo
+\(2^l\). A hold leaves it unchanged. From zero to all ones takes at
+least \(2^l-1\) steps.
+\end{proof}
+
+\subsection{A simultaneous trial}
+
+Each rectangle asks whether all its sites win on the same date. To
+align these reads, every arrow carrying lottery data takes its input
+one logical step ahead at \(w+1\). Indeed \(w+\tau\) in logical units
+is the conserved index of the lottery stream. Let a superscript \(-\)
+mean such an old-row read, with drift and redundancy offset understood.
+Let \(b,t',l,r'\) be the old bottom, top, left and right boundary
+indicators. The first two come directly from the vertical cuts.
+Write \(V\) for the Boolean win. The four registers obey
+\begin{align}
+ A(x,y)&=V^-(x,y)\land\bigl(b\lor A^-(x,y-1)\bigr),\notag\\
+ D_1(x,y)&=\operatorname{if}\bigl(t',A^-(x,y),D_1^-(x,y+1)\bigr),\notag\\
+ R_1(x,y)&=D_1^-(x,y)\land\bigl(l\lor R_1^-(x-1,y)\bigr),\label{sweeps}\\
+ F_1(x,y)&=\operatorname{if}\bigl(r',R_1^-(x,y),F_1^-(x+1,y)\bigr).\notag
+\end{align}
+The two vertical registers use no horizontal calculation. The occupation
+proposal on the next tick reads, at unchanged \(w\) in the old row,
+\begin{equation}\label{gate}
+                 \text{request}= A\land D_1\land F_1 .
+\end{equation}
+Its separate raw win test reads \(V\) there too. Once settled, \(F_1\)
+is the rectangle AND, \(D_1\) the column AND and \(A\) the AND from
+the bottom through the site. The local conjunct \(A\) has a further
+use. A loss just below the site can force it false even if the top
+from which \(D_1\) is copied lies arbitrarily far away.
+
+\subsection{Birth, persistence and comparison of proposals}
+
+At each offset evaluate the following rule using only the old row.
+\begin{enumerate}
+\item On a request and a raw win propose \emph{birth} with the computed
+label if it passes the single-site checks.
+\item In the absence of a request propose \emph{persistence} of an old
+nonblank label only if it passes the single-site checks and agrees with
+the computed label. Compare its vertical flags directly with the current
+cut fields as well. Every old neighbor on an open link must be occupied
+and pair-compatible at this same offset.
+\item Give blank in all other cases. Vote on the entire result, including
+the birth or persistence tag, with blank as default.
+\end{enumerate}
+
+Before writing a nonblank vote compare it with the votes computed from
+the old row at redundancy distance at most one, including zero.
+At the same logical site a nonblank vote with a different label or tag
+vetoes it. Across each of its open links a nonblank vote failing the
+pair checks or having a different tag also vetoes it. A veto makes
+the result blank. Blank votes do not veto. Compare the provisional
+votes, erase the tag, then apply private noise. All comparisons are
+finite compositions of old-row functions.
+
+\begin{lem}[Filling a rectangle]\label{fill}
+Once the directed evaluations in a rectangle have settled, a simultaneous
+ideal win fills it with the intended labels at all good sites, whatever
+the old contents. Occupation with the correct labels then persists at
+good sites as long as the comparison holds throughout the required cones.
+\end{lem}
+\begin{proof}
+On a win, one healthy facet suffices to vote for birth. Its unit
+enlargement also gives a correct facet to every provisional vote in
+the comparison, including across open links. They agree on the tag
+and the required label relations. On a subsequent losing trial the
+request is false throughout the rectangle. Each required old label is
+correct along the healthy facet by induction, including the inputs of
+the compared votes. This gives persistence. A further win repeats the
+birth step. Closed links require no comparison.
+\end{proof}

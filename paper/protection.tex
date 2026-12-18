@@ -1,0 +1,146 @@
+\section{A vote that leaves room to check neighbors}\label{protect}
+
+Use the rank-five lattice
+\[
+ \mathcal Z=\{z\in\Z^6:\textstyle\sum_i z_i=0\},
+ \quad S=\{s\in\mathcal Z:s_i\ge-10\ \text{for all }i\},
+ \quad S_i=\{s\in S:s_i=-10\}.
+\]
+The first five entries identify \(\mathcal Z\) with \(\Z^5\), but distances
+use all six entries. The predecessor at offset \(s\) is at \(z-s\).
+For each instruction evaluate the old inputs at a common offset and
+accept a result if an entire facet \(S_i\) gives it. Use a fixed default
+if none does. Adding 10 to each entry gives compositions of 60. Hence any
+four facets intersect, and any such intersection is connected by unit
+transfers from an excess entry to a deficient one. Two intersecting
+facets ensure uniqueness of a vote. Four will let two different sites
+choose a common predecessor offset even when each has two constraints.
+
+Work in coordinates moving with the drift. At a point call a private
+replacement of the computing registers or a source spin different from
+its comparison sign a \emph{fault}. Define a bad set from a clean bottom,
+including faults there. Mark a point bad if it is faulty or if
+\emph{every} facet has a bad predecessor in its enlarged input set. This
+set allows a redundancy displacement within sup distance one of any offset
+on the facet and all other logical displacements within a fixed bound
+covering the instructions. A good point has a whole such facet of good
+predecessors, called a healthy facet. The extra unit covers votes at
+neighboring redundancy sites. We will also use a smaller bad set obtained
+by counting only private replacements.
+
+\begin{lem}[Connected errors]\label{sparse}
+Suppose that the probability of faults at any \(j\) distinct specified
+points is at most \(\epsilon^j\). For sufficiently small \(\epsilon\)
+the single-point bad probability is as small as desired. For any fixed
+bounded adjacency the diameter of the bad component at a given point
+has an effective tail smaller than every inverse power. These bounds
+are uniform in the starting date and hold for the least infinite-past
+solution.
+\end{lem}
+
+\begin{proof}
+Use sup distance in space-time. Let \(M\ge10\) bound all step sizes and
+the adjacency range. From a bad nonfault one can step back to a bad
+predecessor increasing any prescribed \(z_i\) by at least 9, since
+\(s_i=-10\) on that facet and the enlargement costs one.
+
+\paragraph{Regions to remove.}
+For \(\diam C\le r\) put \(p\in Q(C)\) if for each \(i\) there is
+a \(y\in C\) with
+\[
+ s=t_p-t_y\ge0,\qquad \norm{p-y}_\infty\le Ms,\qquad
+ z_i(y)\ge z_i(p)+4s .
+\]
+The region includes \(C\) and has diameter at most \(K_0r\), for instance
+with \(K_0=2(1+M)\). Fix \(u\in C\). Some \(z_i(p)\ge z_i(u)\) by
+zero sum, so the witness for that \(i\) has \(s\le r/4\) and
+\(\norm{p-u}_\infty\le(1+M/4)r\). If a direction has no witness, it
+still has none after any backward step with speed at most \(M\) and
+increase at least 4 per tick in that direction. A witness there would
+give a witness here by addition.
+
+\paragraph{Separated scales.}
+Take large integers \(A\) and then \(H\), and set
+\[
+ T_0=1,\quad T_{j+1}=H(j+1)^2T_j,\quad r_j=AT_j,\quad
+ R_j=10(M+1)T_{j+1}.
+\]
+Start \(E_0\) at the faults. In \(E_j\) mark points having another
+point of \(E_j\) at distance in \((r_j/2,r_j/2+R_j]\). Let
+\(E_{j+1}\) be the whole \(MT_{j+1}\)-neighborhood of these marked
+points. For each component \(C\) of \(E_j\) under \(R_j\)-adjacency
+with diameter at most \(r_j\), remove \(Q(C)\) from the remaining
+bad points. Leave all previous deletions in force. The \(E_j\) need
+not be bad sets. Every point of a larger component is marked, by the
+triangle inequality and the first crossing of radius \(r_j/2\) along
+a component path.
+
+\paragraph{The displacement after deletion.}
+Just before the level \(j\) removal, every remaining bad point outside
+\(E_j\) can reach a remaining bad point \(T_j\) ticks earlier at speed
+at most \(M\), with increase \(c_jT_j\) or more in any one prescribed
+redundancy coordinate. At level zero take \(c_0=9\).
+For the next level start at a survivor outside \(E_{j+1}\).
+Within reach \(MT_{j+1}\) no marked \(E_j\) point occurs. At most one
+level \(j\) removal region meets that reach, since
+\(R_j>2MT_{j+1}+2K_0r_j\).
+
+Concatenate steps of duration \(T_j\). Their endpoints survive the earlier
+levels by induction. If the next endpoint date is in the time span of
+the one possible region, use a missing direction for that region at the
+current point. This keeps the endpoint outside, provided \(c_j\ge4\).
+Otherwise use the prescribed direction. Every new endpoint is again
+outside \(E_j\), since all nearby \(E_j\) points lie in the removed
+region. Only endpoints are needed. At most \(K_0r_j/T_j+1\) steps are
+diverted, so we may take
+\[
+ c_{j+1}=c_j-(M+9)(K_0r_j+T_j)/T_{j+1}.
+\]
+The total loss is bounded by
+\((M+9)(K_0A+1)H^{-1}\sum_{j\ge1}j^{-2}\).
+Choose \(H\) to make this less than 5. The argument includes a finite
+beginning by declaring all points before it good.
+
+\paragraph{Cost of two witnesses.}
+Put \(D_0=100(M+1)\), take \(A>20D_0\) and require also \(H>100A\).
+Testing membership in \(E_j\) uses faults within distance \(D_0T_j\),
+by induction from the search radii. The two subtests for \(E_{j+1}\)
+have centers more than \(AT_j/2\) apart and hence disjoint supports.
+All leaves in any resulting binary witness tree are distinct. If
+\(b_0\) is the space-time dimension, the total weights obtained by
+charging each tree \(\epsilon\) per leaf are bounded by
+\[
+ p_0=\epsilon,\qquad
+ p_{j+1}=(C T_{j+1})^{2b_0}p_j^2 .
+\]
+The polynomial counts the two centers. The joint fault bound suffices
+for this union estimate. Since \(T_j=H^j(j!)^2\),
+\(\sum_{j\ge0}2^{-j}\log T_{j+1}\) converges effectively.
+Thus \(p_j\le\exp(-u2^j)\) for any desired \(u\) on decreasing
+\(\epsilon\).
+
+\paragraph{Components of the union.}
+Almost surely each point is eventually outside \(E_j\) by summability.
+For a finite beginning every bad point must therefore lie in a removed
+region. Otherwise the displacement assertion eventually takes it past
+the beginning. This holds simultaneously for all points and all starting
+dates, using the same regions built from the full fault field.
+
+Through level \(j\) the union of regions has components of diameter at
+most \(2K_0r_j\). Indeed distinct new regions have separation at least
+\(R_j-2K_0r_j\). A component of earlier regions plus two adjacency
+steps cannot bridge this distance. A new region with all its earlier
+attachments has diameter at most
+\(K_0r_j+2(2K_0r_{j-1}+M)\le2K_0r_j\), enlarging \(H\) if needed.
+At level zero only the new regions occur. To exceed this diameter the
+component of a specified point must encounter a higher region within
+\(2K_0r_j+M\). Counting possible points of \(E_k\) in that neighborhood
+enlarged by \(K_0r_k\) gives the tail
+\begin{equation}\label{tail}
+             \sum_{k>j} C' r_k^{b_0}p_k .
+\end{equation}
+The same sum starting at \(k=0\) bounds occupancy. These are effective
+bounds with the claimed decay. Moving the clean beginning into the
+past increases the bad set. Its union is the least solution by finite
+dependence and monotonicity, and is covered by the same regions.
+\end{proof}

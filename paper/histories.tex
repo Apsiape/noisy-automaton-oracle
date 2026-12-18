@@ -1,0 +1,128 @@
+\section{How far back can a false occupation reach?}\label{past}
+
+The reverse of Lemma~\ref{fill} is harder. An occupied site may carry
+a label written well before the sources ordered. In this section count
+only private replacements as faults. Call a site \emph{live} if it is
+occupied and good for this smaller recursion. Work at fixed \(a,r,v,w,u\)
+in the moving frame. The geometry computed by the work registers may be
+arbitrary.
+
+\subsection{Tracing a label}
+
+A live persistence has a facet that voted for it and a healthy facet.
+Fix one of each at that point. Their intersection is its set of witness
+offsets. At each such offset we can step back one date, either waiting
+at the same logical site or moving to any open neighbor. The predecessor
+is live. Waiting preserves the label, and moving respects the pair checks.
+Each witness set is connected by unit transfers, and two witness sets
+always meet, even at different logical sites.
+
+Two live points at the same date and logical site within redundancy
+distance one have identical labels and birth status. Across an open link
+at such distance they pass the pair checks and agree on birth status.
+Indeed both provisional votes survived comparison and neither was
+overwritten. We may therefore refer to the tag in a live history although
+it is erased before storage.
+
+\begin{lem}[Coherent histories]\label{walks}
+A live point has a well-defined age, zero at birth and decreasing by one
+along every backward step. Its tree of labeled logical walks up to any
+depth \(s\) at most its age is independent of the witness offsets used.
+The tree of depth \(s\) is unchanged by waiting back to age \(s\).
+\end{lem}
+\begin{proof}
+Induct on physical time from the empty initial register. The waiting
+children of a persistence form a connected family of live points at the
+same logical site. By induction adjacent members have equal age, so
+we can set the parent's age to their common age plus one. To prove the
+adjacent-age assertion for the new row, take two adjacent live roots
+as above. They are both births or both persistences. For persistences,
+wait using a common witness offset. Their waiting children retain the
+identity or open link and are still adjacent, so have the same age.
+At any one offset a moving child is adjacent across its link to the
+waiting child, proving the age drop for moves as well.
+
+Induct now on depth, proving also equality of trees at adjacent live
+roots at the same logical site. For any specified first move, including
+a wait, the possible children form a connected family at the new site,
+so have equal suffix trees by induction. At adjacent roots use a common
+offset and apply the same induction to the two children.
+
+Perpendicular steps commute whenever there is depth for both. The flags
+propagate across the links. Take the same first offset on the two
+branches and a common second offset at the two children. Both orders
+then land at exactly the same space-time point, with the same available
+suffixes. The argument exchanges a move and a wait, and replaces a move
+and its reverse by two waits. For a root older than \(s\), append a wait
+to any walk of length at most \(s\) and commute it to the front. Conversely
+a leading wait can be moved to the end. The labels and available moves
+of the depth-\(s\) tree thus persist through a wait, and iteration proves
+the last assertion.
+\end{proof}
+
+Suppose the tree of depth \(s\) contains a vertical interval of \(l\)
+consecutive sites through its root, with
+\begin{equation}\label{record}
+                  l\le s/4,\qquad 2^l>2s+2 .
+\end{equation}
+Any horizontal direction open at the root is open throughout this
+interval. Move across, preserving the vertical links. Commutation
+identifies the labels reached by going vertically before or after the
+move. Thus the interval extends as a strip for up to
+\(n=\lfloor s/2\rfloor\) horizontal steps in either direction, unless
+a closed end is seen. The vertical and horizontal path lengths together
+leave enough depth to check each link. If both directions stop short,
+the resulting strip has two ends and fewer than \(2^l\) columns, contrary
+to Lemma~\ref{width}. Hence one direction permits \(n\) moves.
+
+\subsection{A test using only the terminal date}
+
+\begin{prop}[Old occupations]\label{old}
+At a fixed observation, the probability of a live history of age in
+\([s,T]\) with a vertical interval satisfying \eqref{record} in its
+depth-\(s\) tree is at most
+\begin{equation}\label{agebound}
+                  C(T+1)^c \exp(-c_1\sqrt{s}) .
+\end{equation}
+This holds for sufficiently many lottery bits, uniformly in the choice
+of witness facets, including choices made using additional information.
+\end{prop}
+\begin{proof}
+Wait back to age \(s\) using Lemma~\ref{walks}. The horizontal run of
+length \(n\) just obtained can be used in the \emph{last} \(n\) steps
+before reaching birth. Indeed the run followed by \(s-n\) waits can be
+reordered with all waits first. From there every succession of \(n\)
+demands to wait or move along the run is available. The terminal points
+are births at a common date, each requiring an actual raw win at a
+bounded redundancy offset one tick earlier. This holds even if the
+calculated requests at that date were meaningless.
+
+Fix the orientation and relax the test. At depth zero require a raw win
+within the allowed birth offsets. At depth \(n>0\), \emph{for each}
+of the two demands require \emph{some} allowed offset leading to a child
+satisfying the entire depth \(n-1\) test. Write \(p_n\) for a uniform
+upper bound on its probability. We have \(p_0\le Cp\), and for
+\(n<4\) following a single path gives the same bound with a larger
+constant. For \(n\ge4\) let \(j=\lfloor n/4\rfloor\). Demand prefixes
+of \(n-j\) waits and of \(n-j\) moves. Each prefix has an endpoint
+supporting the whole residual test. In oriented coordinates the residual
+tests use the disjoint horizontal intervals \([0,j]\) and \([n-j,n]\).
+For fixed endpoints these are independent events on the raw lottery
+planes at one terminal date. The possible redundancy displacements of
+each prefix lie in a ball of radius \(O(n)\). Union over endpoints
+\emph{before} making any selection based on the histories. Thus we may use
+\begin{equation}\label{square}
+                 p_n\le \bigl(C(n+1)^c p_{\lfloor n/4\rfloor}\bigr)^2 .
+\end{equation}
+The offset counts here are independent of the number of parallel
+lottery bits. For \(4^m\le n<4^{m+1}\), the minimum negative logarithm
+on this interval is bounded below by twice that on the preceding
+interval minus \(O(m+1)\). Divide by \(2^m\) and sum. With \(p\)
+small enough this gives \(p_n\le e^{-c_2\sqrt n}\) for \(n\ge1\).
+
+The choice of age, direction and endpoint of all the preliminary waits
+costs only a polynomial in \(T+1\). This proves \eqref{agebound}.
+In particular the cost of the long initial wait is paid once, before
+branching. The relaxed event contains the union over admissible witness
+choices, so they need not be independent of the raw wins.
+\end{proof}

@@ -1,0 +1,245 @@
+\section{Order on a growing window}\label{order}
+
+We need a common random bit on a region that grows with the observation
+date. We obtain it from the sign of an ordered Ising phase. The physical
+spins fluctuate even in that phase. Both the fluctuations and their
+dependence across time will matter.
+
+In dimension \(h\ge2\) give each nearest-neighbor disagreement weight
+\(q\), a sufficiently small positive rational. At each tick independently
+update all spins given the old row. With \(j\) positive neighbors the
+probability of a positive spin is
+\[
+              \frac{q^{2h-j}}{q^{2h-j}+q^j}.
+\]
+Color space-time by \((\sum_i p_i+\tau)\bmod 2\) at site \(p\) and
+time \(\tau\). The two classes evolve independently from iid fair spins.
+Within one class retain the previous half-row until replaced. Completing
+the initial row by unused independent fair spins gives alternating heat
+baths on the two spatial parities. A stationary comparison starts each
+class with its own plus Gibbs field, runs the alternating updates and
+multiplies the history by an independent fair sign. Here and below the
+full staggered rows have the Gibbs law at each date, and only the active
+half of each class enters the physical row. Spin symmetry preserves the
+transition rule after the sign change.
+
+\begin{lem}[Local ordering]
+For some \(b>0\)\label{ordering}, in a cube of radius \((\log t)^b\) about any specified
+center, the spin process from iid fair signs can be coupled to this
+comparison for the last \(\lfloor(\log t)^b\rfloor\) ticks up to \(t\)
+with failure probability \(O((\log t)^{-b})\). Finite marginals of the
+plus field are computable.
+\end{lem}
+
+We give the argument since an estimate on a growing region is essential.
+For context, Coquille and Velenik \cite{CV} give a finite-volume
+phase-mixture theorem in dimension two. Gheissari and Sinclair \cite{GS}
+study, among other starts, a fair choice of two uniform spin configurations
+on a torus. K\"oppl and Steenbeck \cite{KS} prove Baire-generic
+nonconvergence among translation-invariant initial laws for low-temperature
+planar Glauber dynamics. Here the initial signs are independent and the
+updates within a class alternate.
+
+\subsection{Conditional entropy on separated blocks}
+
+Work with one completed class on an even torus of side \(N\). Write \(\pi\)
+for its Gibbs distribution and \(\lambda_t\) for the law at time \(t\).
+The initial relative entropy is \(O(N^h)\). Updating a color decreases
+it by precisely the expected conditional relative entropy of that color
+given its complement against the conditional Gibbs product, by the chain
+rule. Pick an instant after an odd update and before time \(t\) when the
+next even update has loss at most \(C N^h/t\). Such a choice exists by
+summing over the eligible ticks. Constants denoted by \(C,c\) may change
+between estimates.
+
+Use interiors of side \(l\) separated by corridors one or two sites thick,
+with \(N\) divisible by the pitch. Expose the corridors and then the
+interiors in order. Given the exposed part, write \(\lambda_i^*\) for the
+conditional distribution in the next interior and \(\pi_i^*\) for its
+fixed-boundary Gibbs distribution. Its odd spins given its even spins
+have exactly the Gibbs conditional product. Indeed the last update drew
+them independently given all evens, and every required exterior even
+neighbor is already in the corridor. Let \(d_i\) be the conditional
+relative entropy loss for updating the interior evens, averaged over
+the interior odds under \(\lambda_i^*\). Then
+\begin{equation}\label{loss}
+                  \sum_i \E d_i\le C N^h/t .
+\end{equation}
+To see this, expand the global loss for the evens given all odds, in
+the order corridor then interiors. Drop the corridor term. In the term
+for each interior retain all earlier evens, the exposed odds and the
+interior odds. Averaging out the remaining odds decreases the divergence
+by convexity, since every neighbor determining the reference product is
+retained. This gives exactly the conditional bound \eqref{loss}.
+
+Let \(P_i\) update the interior evens and then odds. The odd update alone
+preserves \(\lambda_i^*\). Pinsker's inequality and contraction therefore
+give
+\[
+ \norm{\lambda_i^*P_i-\lambda_i^*}_{\TV}\le \sqrt{d_i/2}.
+\]
+Every starting row has probability at least \(\exp(-C_1 l^h)\) of the
+same final row. Subtract this common atom to contract total variation,
+compare with the fixed point \(\pi_i^*\), and apply the triangle inequality to obtain
+\[
+ \norm{\lambda_i^*-\pi_i^*}_{\TV}\le e^{C_1 l^h}\sqrt{d_i/2}.
+\]
+Since the smallest reference atom is at least \(\exp(-C_2 l^h)\), relative
+entropy is at most \(C_3 l^h\) times this distance. Indeed for an atom of
+reference mass \(a\), bound the derivative of \(s\log(s/a)\) on
+\([a,1]\) and drop negative terms. The corridor costs \(O(N^h/l)\)
+by uniform positivity of Gibbs conditionals. Conditional on the corridors,
+the reference interiors are independent. The entropy chain rule,
+Cauchy--Schwarz in \eqref{loss}, and monotonicity up to the requested
+date give
+\begin{equation}\label{entropy}
+ N^{-h}D(\lambda_t\Vert\pi)
+ \le C\left(l^{-1}+e^{C_1 l^h}l^{h/2}t^{-1/2}\right)
+ \le C'(\log t)^{-1/h}
+\end{equation}
+for \(l\) comparable to a sufficiently small multiple of
+\((\log t)^{1/h}\). The use of conditional laws is what allows the
+interior costs to be added.
+
+\subsection{Even tests and contours}
+
+Change the reference to the plus-boundary Gibbs law \(\pi_+\) in the
+box of side \(N\). Comparing weights and normalizers costs \(O(N^{h-1})\)
+in entropy. We use the contour method of Peierls \cite{Peierls}.
+A contour is a component of disagreeing edges, adjacent when
+on a common elementary square. Each component meets every square evenly,
+so is a cut, since lattice loops are generated by squares. Conversely a
+family of mutually non-touching such cuts on edges incident to the box
+integrates to a unique spin field from the connected plus exterior.
+The resulting hard-core gas has activities \(w_\gamma=q^{|\gamma|}\).
+Here \(|\gamma|\) counts edges. At most \(A^m\) connected sets of \(m\)
+edges contain a prescribed edge, by traversing a spanning tree in the
+bounded-degree adjacency graph. The constant is effective.
+
+Use an auxiliary reversible chain with allowed contour births at rates
+\(w_\gamma\) and unit deaths, as in the birth and death approach to
+contour models of Fern\'andez, Ferrari and Garcia \cite{FFG}.
+Under common clocks the expected total size of contours in the symmetric
+difference contracts exponentially at rate at least
+\begin{equation}\label{contraction}
+ c_0=1-\sup_\gamma\frac1{|\gamma|}
+      \sum_{\delta\sim\gamma}|\delta|w_\delta>0 ,
+\end{equation}
+where \(\sim\) denotes incompatibility, including equality.
+Deaths remove discrepancies at rate one. A birth creates one only if
+blocked on one side by an incompatible discrepancy. The count just
+given makes \eqref{contraction} positive even with \(q\) replaced by
+\(\exp(1)q\), on choosing \(q\) small enough.
+
+Let \(F\) be the sum over interior centers of one parity of translates of
+a spin-flip-even test bounded in absolute value by one on a radius \(r\)
+cube. A changed test needs a changed internal edge, since the cube is
+connected. Its contribution to the Lipschitz bound for \(F\) is thus
+accounted for by charging \(J=C(r+1)^h\) per discrepant edge. Write
+\(P_s\) for the auxiliary semigroup. The Poisson solution
+\[
+ H=\int_0^\infty(P_s F-\pi_+F)\,ds
+\]
+has birth increments \(|\Delta_\gamma H|\le J|\gamma|/c_0\) by
+contraction. Reversibility pairs the birth and death orientations in the
+Dirichlet form. For \(0\le uJ\le1\) this gives
+\begin{align*}
+ \E_+[(F-\E_+F)e^{uF}]
+ &=\E_+\sum_{\gamma\ {\rm allowed}}
+       w_\gamma\Delta_\gamma H\,\Delta_\gamma e^{uF}\\
+ &\le C N^h uJ^2 \E_+ e^{uF}.
+\end{align*}
+Indeed \(|e^{u\Delta_\gamma F}-1|\le uJ|\gamma|e^{|\gamma|}\) and
+\(\sum_\gamma w_\gamma |\gamma|^2e^{|\gamma|}=O(N^h)\).
+Integration bounds the centered log moment generating function by
+\(CN^hu^2J^2\). Apply this to both signs of \(F\) in the entropy inequality
+\[
+ u\E_{\lambda_t} F\le D(\lambda_t\Vert\pi_+)+\log\E_+ e^{uF}.
+\]
+Divide by the number of centers and take \(u\) of order
+\((\log t)^{-1/(2h)}/J\). For fixed \(t,r\), let \(N\) tend to infinity
+through the chosen multiples. The evolving law is invariant under even
+translations and has finite propagation. The plus reference averages
+converge to the infinite plus expectations. For increasing events this
+follows by attractive coupling between the infinite plus field and
+plus boxes whose boundaries recede from the test, discarding a vanishing
+boundary fraction. Linearity handles all finite tests.
+
+Thus the difference for any even test is at most
+\[
+                 C(r+1)^h(\log t)^{-1/(2h)} .
+\]
+Spin symmetry replaces each arbitrary test by its spin-flip average when
+comparing to a fair sign times the plus law. The bound is uniform over
+tests, hence controls total variation. Take the radius exponent smaller
+than \(1/(2h(h+1))\). Coupling on a larger cube at an earlier date
+and using common updates in its forward interior proves the space-time
+assertion of Lemma~\ref{ordering}, decreasing the exponent if necessary.
+
+\subsection{Effective truncation of the plus law}
+
+In a larger plus box suppress the contours forbidden in a smaller nested
+plus box. Couple the stationary gases by common clocks, using a stationary
+coupling of the finite chains. For a shared contour its mismatch probability
+\(a_\gamma\) satisfies
+\[
+ a_\gamma\le w_\gamma\sum_{\delta\sim\gamma}a_\delta .
+\]
+This follows by balancing discrepancy births against deaths. A suppressed
+contour costs at most \(w_\gamma\) by deletion. Iterate to obtain chains
+ending at suppressed contours. The remainder tends to zero by
+\eqref{contraction} and \(a_\gamma\le2w_\gamma\).
+
+A spin can differ only if a surrounding contour differs. A surrounding
+cut of size \(m\) meets both opposite coordinate rays and has diameter
+at most \(2m+2\). Its finite inside lies in its bounding box. The first
+ray hit and the connected-set count give at most \(A_1^m\) choices.
+A chain from a surround to a suppressed contour must pay total size at
+least \(cR\) if the site is distance \(R\) from the smaller boundary.
+With \(q\) replaced by \(\exp(1)q\), the sum of chain weights is still
+bounded uniformly. Indeed, weighting the terminal contour by its size,
+each additional step costs at most the strict factor in
+\eqref{contraction}, and the initial sum over surrounds with this size
+factor converges. Removing the exponential tilt gives an effective
+\(Ce^{-cR}\) error per spin. The counts use only the dimension and
+geometric series, so finite rational plus boxes compute the law. This
+finishes Lemma~\ref{ordering}.
+
+\subsection{Reads at several dates}
+
+Two coordinates \(d,e\) will belong to every spin system. The computation
+drifts by \(+3\) in \(d\) per tick and keeps \(e\) fixed. Undoing the
+translations of a spin system, we will read one parity class in one
+plane at points \((p_i,\tau_i)\) with \(d\)-difference an odd multiple
+of the time difference, of magnitude at least \(3|\tau_i-\tau_j|\).
+Here a plane means the entire lattice of that spin system with its index
+coordinates fixed.
+
+\begin{lem}[Simultaneous defects]\label{surface}
+In the stationary comparison, hold \(e\) and the drift slice fixed.
+For \(j\) distinct reads of a layer as above, the probability that every
+spin differs from its comparison sign is at most \((Cq)^j\).
+\end{lem}
+\begin{proof}
+Within each plane and class the reads before multiplication by the sign
+have the joint law of a single plus field restricted to the indicated
+space points. Indeed the prescribed heights have the right parity and
+are 1-Lipschitz for lattice distance. Extend them by the maximum of
+\(\tau_i-\norm{p-p_i}_1\) over the prescriptions and a sufficiently
+early staggered slice. Neighbor heights differ by one. Raise local
+minima by two, in order of replacement time, from the early slice to
+this surface. Only finitely many sites change. Each replacement uses
+the actual alternating update with precisely its conditioning neighbors
+on the surface, preserving the Gibbs law.
+
+For a fixed plane and class the projected sites off \(e\) are distinct.
+In a finite plus box cover the first uncovered queried minus spin by a
+surrounding contour, mark all queries inside it covered, and repeat in
+a fixed order. A contour covers at most its size in queries, since the
+parallel rays in direction \(e\) are disjoint and each must meet the cut.
+Deletion bounds the probability of a specified family by
+\(q^{\sum|\gamma|}\). Count at most \(A_1^m\) surrounds of size \(m\)
+at each step and at most \(2^s\) compositions of total size \(s\).
+Summing over \(s\ge j\) gives the stated bound after enlarging \(C\).
+Take the box limit and multiply over independent planes and classes.
+\end{proof}

@@ -1,0 +1,56 @@
+\section{Which stationary law?}\label{discuss}
+
+Even stationarity together with the sampling bound leaves the mean undetermined.
+
+\begin{prop}[Other stationary laws]\label{others}
+Each rule has translation-invariant stationary laws with means \(b_0\)
+and \(b_1\), respectively, and the same line variance bound. No nonempty
+effectively compact family of laws containing the selected law can agree
+throughout on the bit mean.
+\end{prop}
+\begin{proof}
+In the depth experiments take the ideal program everywhere equal to
+zero, or everywhere equal to one. Both arrays satisfy the ideal program
+instruction with the full clock. The bound \eqref{cauchy} gives limits,
+and the single-readout argument gives means \(b_0,b_1\).
+The experiments are covariant under spatial translations and shifts of
+the time origin. Conditional on the sign labels the future spin updates
+still have the prescribed kernel by spin symmetry. The ideal bottom
+clock uses the labels, independently of future heat bath draws. Advancing
+one tick thus increases the depth by one in distribution. Passing to the
+limit gives stationarity. Independence of the sampling slices persists.
+
+For the last assertion, in the usual effective topology of cylinder
+probabilities one can semidecide coverage of an effectively compact
+family by an effectively open set. Take inverse images of short open
+rational intervals under the bit mean. If the family agreed, a search
+for a covering interval would succeed at each precision and compute
+\(\rho\).
+\end{proof}
+
+For related results on reversible phase transitions, perfect sampling
+and space-time Gibbs specifications see \cite{DPR}, \cite{BMM}
+and \cite{LMS,space}, respectively. Chazottes, Redig and Ugalde
+\cite{CRU} obtain Gaussian concentration for a stationary law at high
+noise. Our variance bound costs one independent sampling direction.
+
+Theorem~\ref{one} attains a general upper bound. For convergent
+uniformly computable means, \(0'\) decides whether two terms beyond
+a proposed cutoff differ by more than a rational tolerance, since a
+violation is detectable by search. Finding a successful cutoff at each
+tolerance computes the limit relative to \(0'\).
+
+How few dimensions suffice at positive rates? Can the same bound hold
+along a direction participating in the computation? Any reduction in
+dimension, alphabet or range preserving computable finite observations
+and the degree of the limit would retain Proposition~\ref{horizon}.
+
+\input{fragility}
+
+\section*{How this work was done}\label{method}
+\addcontentsline{toc}{section}{How this work was done}
+The proof combines deterministic limit measures, conditional entropy
+for staggered heat baths and geometric bounds on connected errors.
+Tracing occupation histories backward reduces their analysis to events
+at a single date. Exact enumeration and alternative recurrences test
+finite instances of the local rules.

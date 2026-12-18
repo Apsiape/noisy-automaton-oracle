@@ -1,0 +1,201 @@
+\section{What one line can tell an observer}\label{intro}
+
+Give an observer a row of independent bits with an unknown common mean.
+A long enough row estimates that mean at any specified accuracy
+and risk. Where could such a row come from if the mean carries the halting
+set? With rational rates, any finite window at a specified age after a fair
+start has a computable distribution. The distinction is between the length of
+a sample and the age of the world supplying it.
+
+A probabilistic cellular automaton (PCA) updates all sites at once.
+Conditional on the old configuration, sites draw independently from a common
+table indexed by the pattern on a fixed finite set of offsets. Positive rates
+mean that every output letter has positive probability at every entry.
+Local convergence means convergence in distribution on every finite set of
+sites, with \emph{all} components of the letters retained.
+
+We give the construction first with separate initial coins for its finitely
+many spin systems.
+\begin{mainthm}[Selection from independent bits]\label{many}
+There is a translation-invariant finite-state, finite-range PCA on
+\(\Z^{15}\) with strictly positive rational rates and a fixed initialization
+using finitely many independent fair bits per site, independent across sites.
+Its law converges locally to a stationary law \(\mu\).
+For a one-site indicator \(I\) and a coordinate vector \(e_*\),
+\[
+ \rho=\E_\mu I(0)\equiv_T 0',
+ \qquad (I(je_*))_{j\in\Z}\ \text{are iid},\qquad
+ \Var_\mu\!\left(\frac1n\sum_{j=1}^n I(je_*)\right)
+ =\frac{\rho(1-\rho)}n\le\frac1{4n}.
+\]
+\end{mainthm}
+
+A second construction removes the need for independent coins within a site.
+\begin{mainthm}[One coin per site]\label{one}
+All conclusions of Theorem~\ref{many} hold for a PCA in the same dimension
+started by choosing between two fixed letters with equal probabilities,
+independently at every site.
+\end{mainthm}
+
+Here \(0'\) denotes the degree of the halting set. An oracle for the mean
+returns rational approximations at requested accuracies. These suffice to
+decide halting, and a halting oracle computes the mean. From one stationary
+sample, \(n=\lceil 4^k/(4\alpha)\rceil\) sites suffice for error \(2^{-k}\)
+with failure probability at most \(\alpha\), for \(0<\alpha<1\). Each demand
+uses finite resources. Section~\ref{reading} shows why the start admits no
+effective stopping rule with the same guarantee.
+
+\subsection{The noiseless input}
+
+The following theorem supplies the computation performed between restarts.
+\begin{thm}[Hellouin de Menibus and Sablik {\cite[Corollary~1]{HS}}]\label{noiseless}
+For every limit-computable shift-invariant law on a finite alphabet over
+\(\Z\), there is a deterministic line cellular automaton on an enlarged
+alphabet whose iterates converge in law to that target from every
+full-support shift-ergodic law on the enlarged alphabet.
+\end{thm}
+
+Let \(K\) be the diagonal halting set, indexed from zero. Take the target
+\begin{equation}\label{target}
+ \nu=(1-\theta)\delta_{0^\Z}+\theta\delta_{1^\Z},
+ \qquad \theta=\sum_{i\in K}4^{-i-1}.
+\end{equation}
+Running the first \(m\) machines for \(m\) steps approximates the sum in
+the limit and gives uniform rational approximants for every cylinder.
+This is the limit computability required in Theorem~\ref{noiseless}.
+Call the automaton \(G\). Map a finite block of fair bits onto its alphabet
+by any surjection. The decoded iid law has full support. Continuity gives
+\(G_*\nu=\nu\), and since \(0<\theta\le1/3\), the two unequal positive
+atoms must each be fixed.
+
+\subsection{How to restart a computation}
+
+Suppose we could deliver a common command to a whole stretch of a line.
+On a command the cells load a starting row for \(G\) from the same
+transported word of random bits. Otherwise they advance \(G\) by one step.
+A command must be recent enough for the copies protecting the calculation
+to agree about that word. It must be old enough for \(G\) to have run for
+a long time. An effective convergence rate for \(G\) would compute \(\theta\).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[sea!8] (0,0) rectangle (13.1,.55);
+\fill[sea!25] (4.2,0) rectangle (13.1,.55);
+\fill[rust!20] (11.4,0) rectangle (13.1,.55);
+\draw[->,thick] (-.32,0)--(13.55,0);
+\foreach \a in {0,4.2,11.4,13.1} \draw (\a,-.10)--(\a,.63);
+\foreach \a in {5.1,6.5,8.5} \fill[sea] (\a,.275) circle (2.7pt);
+\draw[sea,thick] (8.5,.57)--(8.5,1.02);
+\node[above,sea] at (8.5,1.02) {last restart};
+\node[above] at (2.1,.75) {ordered inputs};
+\node[above,rust] at (12.25,.75) {last \(m\) ticks};
+\node[below] at (0,-.13) {\(t-N\)};
+\node[below] at (4.2,-.13) {\(t-\lceil L^{3/2}\rceil\)};
+\node[below] at (13.1,-.13) {\(t\)};
+\draw[<->,sea] (8.55,-.35)--(12.66,-.35);
+\node[below,sea] at (10.55,-.43) {\(G\) runs};
+\end{tikzpicture}
+\caption{Restarts in the comparison process, shown as dots. Each date has
+probability \(1/L\) of a restart, where \(L=\log^*t\). With high probability
+the last one lies in the dark interval before the final \(m\) ticks for any
+fixed \(m\). The ordered window of length \(N\) supplies the common input.
+Lengths are schematic.}
+\label{timefig}
+\end{figure}
+
+The rule has no access to its age \(t\). A moving line visits a
+different random partition into rectangles at each date. Each rectangle
+tries repeatedly to fill. It succeeds when all its sites win the same
+trial. The line restarts on seeing a blank. Most rectangles fill quickly.
+In the comparison, a slowly decreasing fraction are so large that they
+remain empty for the entire time available since the start. Figure~\ref{timefig} shows
+the resulting two bounds. For \(L=\lstar t\), the probability of missing
+every ideal command in \(\lceil L^{3/2}\rceil\) ticks is at most
+\(e^{-\sqrt L}\), while that of seeing one in the last \(m\) ticks is
+at most \(m/L\).
+
+The delicate case is a rectangle apparently filled long ago, when the
+random partition itself was unreliable. A short column of its stored
+binary counter forces a wide strip of neighboring sites to have been
+born together. Their simultaneous wins can be tested against the actual
+early randomness. A second issue arises even after reliable computation
+is established. A small error probability would leave open the possibility
+that the error distribution oscillates forever. We control the diameters
+of connected sets of errors to recover the distribution of the faulty
+registers as well.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.325\linewidth}>{\raggedright\arraybackslash}p{.37\linewidth}@{}}
+\toprule
+Setting & What is supplied & What follows\\
+\midrule
+Stationary observer \cite[Theorem~H]{observers} &
+A stationary law for a marked local system &
+One inhabitant can read a halting code. A blank start lacks an effective reading time.\\\addlinespace[4pt]
+Programmed start \cite[Theorem~2.4]{prep} &
+Computable approximants on incoming planes &
+The stated limit at replacement rate \(1/100\) has a one-site probability of halting degree.\\\addlinespace[4pt]
+Deterministic line \cite[Corollary~1]{HS} &
+A full-support ergodic input and a rule chosen for the target &
+The law converges to the chosen limit-computable shift-invariant target.\\\addlinespace[4pt]
+Theorem~\ref{one} &
+One fair coin at each site and a fixed positive-rate rule &
+The whole law converges. One line samples a mean of halting degree.\\
+\bottomrule
+\end{tabular}
+\caption{How the initial law enters four observation problems.}
+\label{landscape}
+\end{table}
+
+\subsection{Related results and reading guide}
+
+In the stationary observer example of Douglas and Mghirbi
+\cite[Theorem~H and \S7]{observers}, supplying the law gives an inhabitant
+access to the code. There is also weak convergence from a blank tape on
+that marked lattice. The closest fixed-noise statement, in Douglas and
+Mghirbi \cite[Theorem~2.4 and discussion]{prep}, puts a sequence of
+approximants in the preparation and uses an affine calibration of the
+readout. Table~\ref{landscape} distinguishes these problems. Here even
+the repeated copies of an input word needed for protection must arise
+during the evolution.
+
+Toom established stability against small errors for binary monotone eroders
+\cite[Theorem~2]{survey}. G\'acs and Reif \cite{GR} used transverse
+repetition for reliable real-time simulation. G\'acs
+\cite[Theorem~3.1]{self} also obtained self-organizing memory from
+homogeneous initial conditions. Swart, Szab\'o and Toninelli \cite{SST}
+develop contour bounds for stability. Mi\k{e}kisz and Taati
+\cite[Theorems~3.1 and~3.1$'$, Appendix~A]{MiT} treat cloned inputs
+and control error components around cloned trajectories. We will need a
+specific form of protection that lets neighboring cells compare proposed
+updates and still retain common witnesses for their histories.
+
+Delacourt and Hellouin de Menibus \cite{DH} study higher-dimensional
+deterministic limit measures. Marsan and Sablik study stochastic
+stability \cite{stable} and limits as the noise vanishes \cite{zero}.
+Marsan, Sablik and T\"orm\"a \cite{MSTo} obtain two ergodicity transitions
+as noise varies. We take a single time limit at one fixed kernel.
+
+Two constraints on that kernel are useful. A computable PCA with just one
+invariant measure has a computable invariant measure
+\cite[Proposition~2.2]{MST}. See also Galatolo, Hoyrup and Rojas
+\cite[Corollary~2.6.3]{GHR} on isolated fixed points.
+Sandhu \cite{Sandhu} obtains undecidable Gibbs uniqueness across a
+fixed-temperature family with a uniformly computable selected plus
+phase, whereas one rule here selects a noncomputable stationary law.
+Marcovici and Taati \cite[Theorem~1]{MT} prove exponential ergodicity
+at positive rates in the presence of a stationary Bernoulli measure.
+That hypothesis concerns the full symbols on the whole lattice. The line
+in Theorem~\ref{many} runs through independent slices of a system with
+several stationary laws.
+
+For the construction, Section~\ref{layout} gives the coordinates and
+Sections~\ref{clock}--\ref{select} explain how a blank becomes a reliable
+command. On that reading one may take the source and error estimates of
+Sections~\ref{order} and~\ref{protect} as lemmas. Section~\ref{limit}
+proves convergence. Sections~\ref{reading} and~\ref{discuss} give the
+degree, the one-coin modification and the limits of the observation.
+Theorem~\ref{noiseless} is the only cellular automaton simulation
+result used as an input.

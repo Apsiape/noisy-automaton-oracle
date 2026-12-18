@@ -1,0 +1,95 @@
+\section{Coordinates, sources and local updates}\label{layout}
+
+Besides \(z\in\mathcal Z\), the drift coordinate \(d\) and the unused
+spin direction \(e\), take seven logical axes \(x,y,r,v,w,a,u\) and
+a sampling coordinate \(\sigma\). This gives \(5+2+7+1=15\).
+The clock partitions the \(x,y\) grid into rectangles. The coordinates
+\(r,v\) hold iterations and tape positions of a test, and \(w\)
+aligns simultaneous random trials. A line in direction \(u\) computes
+\(G\) while traveling in direction \(a\). Each step in a logical
+coordinate or in \(\mathcal Z\) is doubled in physical coordinates.
+Every coset uses the same instructions. Drift is physical. Every
+computing input is at the previous date, at \(d-3\), with unchanged
+\(e,\sigma\). We suppress this common displacement in formulas.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Source & Plane indices besides \(\sigma\) & Value in the ideal description\\
+\midrule
+\(B\) & \(a,v\) & Binary word along \(v\)\\
+\(C\) & \(a,y,r\) & Markers for the start of a calculation\\
+\(D\) & \(a,y,v\) & Markers for tape origins\\
+\(P\) & \(a,x,y\) & Coins for choosing columns\\
+\(V\) & \(a,x,y,w\) & Lottery bits moving one step toward \(-w\)\\
+Seed & \(a,x,y,r,v,w,u\) & Input bits moving one step toward \(+a\)\\
+\bottomrule
+\end{tabular}
+\caption{Each bit occupies a separate spin layer. The listed indices
+specify which coordinates distinguish planes. The remaining coordinates
+within a plane carry nearest-neighbor heat baths in physical units.}
+\label{planes}
+\end{table}
+
+For Theorem~\ref{many} start every source bit independently and fairly.
+For each index in Table~\ref{planes} run an independent copy of the
+system of Section~\ref{order}. The index translations, where indicated,
+follow every heat bath and are doubled. Thus an ideal source bit in the
+comparison is a fair sign, interpreted as a bit, indexed by the transported
+plane and the class given by time plus the sum of the physical coordinates
+\emph{within} that plane, modulo two. The physical comparison spin is the
+product of the sign and the plus history. The odd drift and even logical
+moves preserve the class along the computing arrows. In particular all
+sites of a logical rectangle see the same ideal \(B\) word, and the
+ideal lotteries along a fixed \(w\) are independent over \(x,y\) and date.
+
+Say a site wins if all its \(b_V\) lottery bits equal one. Put \(p=2^{-b_V}\).
+A \emph{raw} win refers to the actual spins at that date. At any age
+its probability is \(p\) by spin symmetry and layer independence.
+At one date the collections on disjoint horizontal indices \(x\) are
+independent, since \(x\) indexes distinct lottery planes. This elementary
+fact will be our only input about the spins at very early dates.
+
+\paragraph{Computing registers.}
+Initialize the occupation register blank and all other work, including
+the program, at fixed defaults. Evaluate each deterministic instruction
+at each offset using the entire old input list there, then take the facet
+vote of Section~\ref{protect}. In particular a gate may ignore all its
+other arguments when a reset input is active. Occupation has one further
+comparison of votes specified below. Use fixed defaults for malformed local data whenever
+an instruction leaves a case unspecified. After the deterministic calculation,
+with a small positive rational probability \(\xi\) replace the whole
+computing tuple by a draw from a fixed full-support rational law.
+This flag and draw are private to the site and date and independent of
+the spin updates. The deterministic instructions will have finite lists
+of inputs, including the comparisons. Consequently every output symbol
+has strictly positive rational conditional probability. All offsets are
+relative, and distinct sites use independent update randomness.
+
+\paragraph{Convention for a recent time interval.}
+For some \(\eta>0\), couple the actual sources around a fixed finite
+observation at time \(t\) to the stationary comparison throughout a
+region of radius and duration
+\begin{equation}\label{window}
+                        R=(\log t)^\eta
+\end{equation}
+with failure probability tending to zero. Indeed bounded translations
+and dependency speeds enlarge this region only by a constant factor.
+The number of visited planes is polynomial in \(R\). Apply
+Lemma~\ref{ordering} with the smallest exponent for the finitely many
+layer dimensions and then take \(\eta\) sufficiently small for a union
+bound. A fixed finite list of nearby regions can use a common comparison.
+
+For the error estimate work separately on each fixed \(d-3\tau,e,\sigma\)
+and doubled coset. These coordinates remain fixed in the computation.
+In each layer the hypotheses of Lemma~\ref{surface} hold after undoing
+the index motions. For any specified faults choose a responsible layer
+or private flag at each point. Independence across comparison layers,
+Lemma~\ref{surface} and a union bound give the hypothesis of
+Lemma~\ref{sparse} with \(\epsilon\le\xi+Cq\), where \(C\) includes the
+number of bits. Use the comparison faults and private flags on the
+recent interval, and only private flags before it. This recursion dominates
+the private-only one. All its bounds are unconditional. We charge failure
+of the coupling separately, without conditioning the fault estimate on
+successful coupling.

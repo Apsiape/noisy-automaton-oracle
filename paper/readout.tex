@@ -1,0 +1,121 @@
+\section{Reading the density and starting with one coin}\label{reading}
+
+\subsection{Calibration of the noisy bit}
+
+Take \(I\) to be the indicator that the program letter is 1. Every
+program input in the ancestry of this readout has the same word index
+\eqref{word}. A reset may discard the program, but the clock and the
+other work never consult it. In the depth experiments force the ideal
+choice for this word to \(i\in\{0,1\}\), and let \(b_i\) be the limiting
+probability of reading 1. The argument for \eqref{cauchy} still applies.
+Since the limiting choice is independent of the entire comparison
+fault field, the bad probability bound yields
+\begin{equation}\label{affine}
+      b_0<1/8,\qquad b_1>7/8,\qquad
+      \rho=b_0+(b_1-b_0)\theta .
+\end{equation}
+
+\begin{lem}[Effective calibration]\label{calibration}
+Both \(b_0\) and \(b_1\) are computable.
+\end{lem}
+\begin{proof}
+For a requested error, first take depth large enough by the effective
+tail in \eqref{tail}. With the ideal choice fixed the bottom calculations
+needed for this one output use only fair signs. They terminate almost
+surely. Enumerate finite sign cylinders certifying termination and the
+outputs of these calculations. Compute the measure of each finite union
+by refining to common coordinates until its mass exceeds \(1-\delta\).
+This search terminates for every positive rational \(\delta\). The
+remaining sign mass contributes at most \(\delta\) to the error.
+
+The required plus-history marginals are computable by
+Lemma~\ref{ordering} and finitely many alternating updates on enlarged
+windows. On each sign cylinder include the corresponding sign
+multiplications, refining also for all finite physical reads. These
+computations and the finite rational noisy updates determine the
+experiment to arbitrary accuracy. Choosing the three error allowances
+for depth, uncovered mass and finite probabilities proves the claim.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{many}]
+The slope in \eqref{affine} exceeds \(3/4\). Thus \(\rho\) computes
+\(\theta\). After subtracting digits already determined, divide the
+remainder for index \(i\) by \(4^{-i-1}\). If \(i\notin K\) the result
+is at most \(1/3\), by the geometric tail. If \(i\in K\) it is at least
+one. Approximation within \(1/6\) and a threshold \(2/3\) decide
+membership. Conversely a halting oracle computes \(\theta\) with the
+same geometric tail, and hence computes \(\rho\). This also explains
+how to budget the accuracy of a density estimate for any fixed finite
+list of halting questions.
+
+Nothing crosses the sampling coordinate \(\sigma\). Different slices
+use disjoint initial coins and disjoint update draws. Their product
+law on each finite list passes to the limit. Translation invariance
+gives iid Bernoulli\((\rho)\) observations on the line, with the
+variance stated in the theorem. Chebyshev's inequality gives the
+sample size in Section~\ref{intro}.
+\end{proof}
+
+\subsection{Separating the initial coins by motion}
+
+\begin{proof}[Proof of Theorem~\ref{one}]
+Number the source bit layers \(i=1,\ldots,b\). Give every spin at a
+site the same one fair sign, complementing it in one lottery layer.
+Keep all computing defaults. At least two lottery layers are present,
+so a raw win is impossible at date zero. In addition to the previous
+index motions translate layer \(i\) by \(-4i\) in physical \(d\)
+after each heat bath. The computing drift remains \(+3\).
+
+Each individual layer starts iid. In coordinates undoing its motion
+the read speed in \(d\) is \(3+4i\), still odd and at least three.
+Thus the parity conventions and Lemma~\ref{surface} are unchanged.
+The even translations do not change the ideal instructions. We must
+justify independence between layers in two uses of the proof.
+
+At one common positive terminal date \(s\) and one physical \(d\),
+the initial cone of any read in layer \(i\) projects in that coordinate
+into
+\begin{equation}\label{separate}
+                       [d+4is-s,\ d+4is+s].
+\end{equation}
+These intervals are disjoint for different layers, uniformly over
+transverse offsets. The tests in Proposition~\ref{old} use one such
+date and one \(d\), since every ancestral step has the same drift.
+Within a lottery layer disjoint horizontal indices still use disjoint
+planes. Hence the raw win and independence bounds hold, with the
+date-zero case only decreasing the probability.
+
+For the recent coupling take the whole region of radius and duration
+\(R=o(t)\) in \eqref{window}. Its initial projections for layer \(i\)
+are contained in intervals centered at \(d+4it\) with radii
+\(t+O_i(R)\). The finitely many intervals are disjoint for large
+\(t\). Together with independent update draws this gives exactly the
+product of the individual layer laws on that region. Earlier times
+require only the preceding terminal test and the private faults.
+The ordering, restart, joint convergence and calibration arguments now
+apply with the new motions. The offsets are finite, all rates remain
+positive rationals, and the sampling slices still evolve independently.
+\end{proof}
+
+\subsection{Why the time of observation matters}
+
+\begin{prop}[No effective observation time]\label{horizon}
+For either construction there is no computable choice of ages at which
+the finite-age mean is within \(2^{-k}\) of \(\rho\) for each \(k\).
+Nor can a uniform effective procedure from the given start, with
+computably enumerable finite stopping transcripts, return a rational
+within \(2^{-k}\) of \(\rho\) with probability strictly greater than
+one half for every \(k\).
+\end{prop}
+\begin{proof}
+A finite cone has computable rational probabilities. A computable
+choice of ages would therefore compute \(\rho\). For the second claim
+use the majority argument of \cite[\S7.2]{observers}. At requested
+error \(d=2^{-k-3}\) enumerate finite stopping cylinders, including any
+private fair coins of the procedure. Dovetail over rational centers
+\(c\) until reports in \((c-2d,c+2d)\) have union mass above \(1/2\).
+Finite unions are computable, and a center within \(d\) of \(\rho\)
+guarantees success. Any successful interval meets the true accuracy
+interval, since both events have probability greater than \(1/2\).
+Hence \(|c-\rho|<3d\), which would again compute \(\rho\).
+\end{proof}

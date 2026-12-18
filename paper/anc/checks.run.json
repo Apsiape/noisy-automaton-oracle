@@ -1,0 +1,87 @@
+{
+  "alarm": {
+    "all_wins": 8,
+    "initialized_arrays": 1184,
+    "match": true
+  },
+  "counter": {
+    "match": true,
+    "records": [
+      {
+        "height": 1,
+        "min_width": 2,
+        "pairs": 4
+      },
+      {
+        "height": 2,
+        "min_width": 4,
+        "pairs": 8
+      },
+      {
+        "height": 3,
+        "min_width": 8,
+        "pairs": 16
+      },
+      {
+        "height": 4,
+        "min_width": 16,
+        "pairs": 32
+      },
+      {
+        "height": 5,
+        "min_width": 32,
+        "pairs": 64
+      },
+      {
+        "height": 6,
+        "min_width": 64,
+        "pairs": 128
+      },
+      {
+        "height": 7,
+        "min_width": 128,
+        "pairs": 256
+      }
+    ]
+  },
+  "histories": {
+    "match": true,
+    "records": [
+      {
+        "depth": 1,
+        "minimal_certificates": 4,
+        "successful_leaves": 36
+      },
+      {
+        "depth": 2,
+        "minimal_certificates": 19,
+        "successful_leaves": 317
+      },
+      {
+        "depth": 3,
+        "minimal_certificates": 69,
+        "successful_leaves": 2373
+      }
+    ]
+  },
+  "ising": {
+    "all_plus": "59049/64192",
+    "match": true,
+    "partition": "64192/59049",
+    "states": 64
+  },
+  "partition": {
+    "candidate_words_with_heights": 24576,
+    "match": true
+  },
+  "simplex": {
+    "intersection_sizes": {
+      "1": 635376,
+      "2": 39711,
+      "3": 1891,
+      "4": 61
+    },
+    "match": true,
+    "scaled_graphs": 56
+  }
+}

@@ -1,0 +1,219 @@
+\subsection{Fragility of selection from fair coins}
+
+A heat bath can retain almost the same local error probability and lose the
+random sign it was to transmit. The time limit below is taken at each
+fixed table. Distance between tables is the maximum total variation
+distance between corresponding rows.
+
+\begin{thm}[Seed bias and ordered sources]\label{fragility}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For either rule of Theorems~\ref{many} and~\ref{one}, arbitrarily
+small rational changes to the seed heat baths alone give positive
+rational rates for which the same start converges locally to a
+computable stationary law. The reading line remains iid with variance
+of its sample mean at most \(1/(4n)\). One can obtain a limiting bit
+mean below \(1/8\) or above \(7/8\).
+\item Consider any finite-range PCA from a fixed iid start on \(\Z^d\).
+Its alphabet \(\mathcal A\) has a partial order with bottom and top.
+At each site and tick draw independently from a fixed finite list of
+order-preserving local maps with both extreme constant maps of positive
+probability. Transfer mass \(s\) from the bottom map to the top map on
+an open interval keeping both positive. Put
+\[
+ \begin{gathered} R(x)=\sum_{a\in\mathcal A}\1\{x\ge a\},\qquad
+ b_t(s)=\E_s R(X_t(0)),\\
+ b_*(s)=\liminf_{t\to\infty}b_t(s),
+ \qquad J(s)=b_*(s)-b_*(s-).\end{gathered}
+\]
+At any \(s\) with local limit \(\mu_s\), for tests \(f,g\) in
+\([0,1]\) on finite sets \(A,B\) and translations \(T_z\),
+\[
+ \limsup_{\norm z\to\infty}
+ |\operatorname{Cov}_{\mu_s}(f,g\circ T_z)|
+ \le 2(|A|+|B|)J(s).
+\]
+In particular every existing limit is spatially mixing except possibly
+at countably many biases. Suppose a sign with both probabilities at
+least \(\beta>0\) separates the conditional means of arbitrarily many
+distinct translates of \(f\) in the same direction by at least
+\(a_0>0\). At most \(4|\mathcal A||A|/[\beta(1-\beta)a_0^2]\)
+biases admit both convergence and such a sign.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+\emph{Pinning a seed layer.}
+In a seed plane of dimension \(h\), multiply the odds of a plus spin
+given \(j\) plus neighbors by a rational \(r>0\), making them
+\(r q^{2h-2j}\). The staggered sampler of Section~\ref{order} now has
+Gibbs weights \(q^{\#\text{disagreements}}\exp(H\sum_x s_x)\) for
+\(H=\frac12\log r\). Take \(H>0\), using reflection for \(H<0\).
+We need convergence on the growing region \eqref{window}.
+
+In a free box of volume \(V\) the partition sum is \(e^{HV}P(z)\)
+with \(z=e^{-2H}\). The Lee--Yang circle theorem \cite{LY} puts the
+roots of \(P\) on the unit circle. Differentiating the log of each
+factor twice gives an absolute bound \(4z/(1-z)^2\) on the second
+derivative per site with respect to \(H\). It holds locally uniformly
+away from zero on this half-line. Free, periodic and fixed-boundary
+pressures have the same limit by the surface bound. The two secants
+of step \(\delta\) at \(H\) therefore differ by \(O_H(\delta)\)
+in the limit. The pressure has derivative \(m_H\) and tangent error
+\(O_H(\delta^2)\).
+
+Monotone coupling gives the extremal Gibbs laws from plus and minus
+boxes. Both have mean \(m_H\). Indeed the finite-volume mean averaged
+over sites lies between the pressure secants. Away from a boundary strip
+each site mean is squeezed between its extremal limit and the corresponding
+fixed-boundary mean in a box of the strip radius centered there.
+Take volume to infinity and then increase that radius. Equality of the
+means in an ordered coupling forces agreement at every site, and every
+Gibbs law lies between the two extremes. To compute a marginal, increase
+the boxes until the summed gaps of the one-site plus probabilities on
+the patch fall below the tolerance. This strict test terminates and the
+coupling bounds the total variation error.
+
+For the rate, start one completed parity class from either constant
+extreme on an even torus. The separated-block argument for
+\eqref{entropy} applies with constants depending on \(H\).
+The initial entropy is still \(O_H(V)\), one eligible half-sweep
+loses at most \(O_H(V/t)\), and the previous color has the exact
+conditional law. Uniform positivity gives the same common-atom and
+minimum-mass bounds \(e^{-C_H l^h}\) in a block. Thus the entropy per
+site is \(O_H((\log t)^{-1/h})\). Apply the entropy inequality with
+\(\pm\delta\sum_x s_x\), divide by \(\delta V\) and let the side tend
+to infinity at fixed \(t\). The spatial mean differs from \(m_H\) by
+at most
+\[
+ C_H\big((\log t)^{-1/h}/\delta+\delta\big).
+\]
+For each extreme start the two sublattice errors have the same sign
+by monotone coupling with equilibrium. Each is at most twice this bound
+in magnitude. With \(\delta=(\log t)^{-1/(2h)}\), sandwich the iid and
+stationary runs between the extremes using common uniforms. Disagreement
+at a specified site costs \(O_H((\log t)^{-1/(2h)})\). A union bound
+over the polynomially many sites, times, planes and classes in
+\eqref{window}, with a smaller \(\eta>0\) if needed, gives the claimed
+coupling. No uniformity as \(r\to1\) is needed.
+
+The surface updates of Lemma~\ref{surface} preserve the field Gibbs law.
+By monotone coupling in plus boxes it dominates the zero-field plus law.
+The event of minus errors at all prescribed reads is decreasing, so the
+same \((Cq)^j\) bound holds for \(j\) errors. The preferred sign is
+now deterministic. The one-coin separation \eqref{separate} is geometric
+and unaffected.
+
+\emph{Computing every cylinder.}
+Choose a preimage of letter \(0\) under the seed decoder. In each
+seed layer set \(r=1+1/N\) for a preferred plus and its reciprocal
+for a preferred minus, according to that preimage. The finitely many
+rows converge to the original rows as \(N\to\infty\). The lotteries,
+clock and private draws are unchanged. Proposition~\ref{commands}
+still supplies a restart in the last \(D_t\) dates except with
+probability at most \(e^{-\sqrt L}+o(1)\) per line. A healthy facet
+loads zeros and \(G\) fixes the constant zero word by \eqref{target}.
+Thus the joint ideal program at the bottom of any fixed cone is now
+constant, even for lines sharing commands.
+
+Use the biased stationary histories and this program in
+Proposition~\ref{depth}. The comparison on good points is unchanged,
+and any discrepancy must still reach the bottom along bad points.
+The simultaneous error estimate just proved gives the same effective
+tail in \eqref{cauchy} and \eqref{limsup}. This proves convergence and
+stationarity. Given a finite patch \(F\), choose depth by \(h_F\),
+cover all but arbitrarily small mass by terminating clock cylinders
+as in Lemma~\ref{calibration}, and use the computable biased marginals
+and the unchanged zero-field ones for the finite updates. This computes
+the full limiting marginal. The good-point estimate in \eqref{affine}
+gives a mean below \(1/8\). A preimage of letter \(1\) gives the other
+bound since the all-one word is also fixed. Sampling slices remain
+independent. This proves (i).
+
+\emph{A finite-product estimate for (ii).}
+We give the low-influence argument of Friedgut \cite{Friedgut} in the
+form needed here. For a Boolean function \(f\) of independent finite
+inputs let \(I_i\) be the probability that changing input \(i\) alone
+can change the output. If \(\sum_i I_i\le M\) and all positive atom
+masses are at least \(\delta>0\), then for any \(\gamma>0\) a Boolean
+function of at most \(N(M,\delta,\gamma)\) inputs agrees with \(f\)
+except with probability \(\gamma\) or less.
+
+Indeed, expand \(\prod_i(E_i+(\mathrm{Id}-E_i))f\) into orthogonal
+components \(f_S\), with \(E_i\) averaging input \(i\) and \(S\)
+indexing the differences. Multiplication by \(\lambda^{|S|}\),
+\(\lambda=\sqrt\delta/4\), contracts \(L^2\) into \(L^4\). In one
+coordinate write \(a+u\) with \(\E u=0\), \(\E u^2=b^2\).
+Using \(\norm u_\infty\le b/\sqrt\delta\) to bound the cubic and
+quartic terms gives
+\[
+ \E(a+\lambda u)^4
+ \le a^4+8\lambda^2 a^2b^2+3\lambda^4 b^4/\delta
+ \le (a^2+b^2)^2 .
+\]
+Iterate by Minkowski's mixed-norm inequality, moving the outer \(L^4\)
+inside \(L^2\). By duality the same operator contracts \(L^{4/3}\)
+into \(L^2\). Apply it to \(f-E_i f\), bounded by one in magnitude
+and zero off pivotal fibers. This gives
+\[
+ \sum_{S\ni i,\,|S|\le k}\norm{f_S}_2^2\le\lambda^{-2k}I_i^{3/2},
+ \qquad
+ \sum_S |S|\norm{f_S}_2^2=\sum_i\norm{f-E_i f}_2^2\le M .
+\]
+Condition on the at most \(M/\tau\) inputs with \(I_i\ge\tau\).
+The squared loss is at most \(M/(k+1)+\lambda^{-2k}M\sqrt\tau\).
+Thresholding at \(1/2\) costs at most four times this in error
+probability. Choose \(k\) large, then \(\tau\) small.
+
+\emph{From the bias derivative to mixing.}
+For the indicator \(X_t(0)\ge a\), differentiate its finite-cone
+expectation in \(s\). Each update contributes the expected difference
+between forcing its map to the top and bottom constants with all other
+inputs fixed. By monotonicity this equals the pivotal probability.
+Initial letters also have to be counted. Each has at most \(D\)
+children at the first step. Freeze all inputs except that letter and
+its children's maps. If the letter can matter, forcing all children
+low versus high changes the test. Along a fixed path changing them one
+at a time, one child is pivotal when the others take specified extreme
+maps. This conditioning costs at most a factor \(\eta^{1-D}\) if both
+masses exceed \(\eta>0\). Summing over children and their bounded
+numbers of parents bounds total initial influence by a constant times
+first-step influence.
+
+On every compact bias interval \(\int b_t'(s)\,ds\le|\mathcal A|\).
+Fatou's lemma gives, at almost every bias, a subsequence with bounded
+total influences for all the indicators together. Pass to a further
+local limit by compactness. The indicators determine a letter, so the
+estimate above and a union bound approximate any two fixed local tests
+to expected error \(\gamma\) each by bounded tests on at most \(N\)
+inputs each, uniformly along this subsequence. Translate the approximations
+with the tests. Their input sets can meet for at most \(N^2\) spatial
+displacements, since the time labels must agree as well. Elsewhere the
+covariance has magnitude at most \(4\gamma\). In the limit \(N^2+1\)
+distinct violations would already hold simultaneously at a sufficiently
+late finite time. Letting \(\gamma\) decrease proves spatial mixing of
+this subsequential limit.
+
+Finally fix a convergent \(s\) and choose \(s'<s\) from this full-measure
+set. Run the systems from identical letters, changing some bottom maps
+to top maps. This orders them, so \(b_t,b_*\) are nondecreasing.
+Take a joint limit along the mixing subsequence for \(s'\). Strict
+order increases \(R\) by at least one, so the per-site discrepancy is
+at most \(b_*(s)-b_*(s')\). The two covariances differ by at most twice
+this times \(|A|+|B|\), uniformly in \(z\). Take the spatial limsup
+and then \(s'\uparrow s\). This proves the jump bound without assuming
+convergence at nearby biases.
+
+Conditioning on the shared sign bounds the variance of the average
+of \(n\) such readings below by \(\beta(1-\beta)a_0^2\).
+For each fixed radius only \(O(n)\) of the \(n^2\) ordered pairs lie
+within that distance. The covariance bound thus gives
+\(4|A|J(s)\ge\beta(1-\beta)a_0^2\). The jumps sum to at most
+\(|\mathcal A|\), proving the count.
+\end{proof}
+
+Every positive attractive rule on a finite chain of letters has the
+required random maps by common quantiles. Feedback is allowed if the
+joint maps preserve the order. The bound concerns persistence of a
+shared sign. Spatial mixing alone gives no algorithm here for the
+selected law.

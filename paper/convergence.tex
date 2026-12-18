@@ -1,0 +1,162 @@
+\section{Convergence including the erroneous registers}\label{limit}
+
+The comparison has two distinct roles. It gives the intended value of a
+good register, and it supplies the physical spin fluctuations that may
+cause a register to go wrong. We first identify the intended values on
+fixed windows and then use a finite past to determine the actual law.
+
+\subsection{The last command and the input word}
+
+For each line in Proposition~\ref{commands} the chance of no comparison
+command in \(D_t\) ticks is at most \(e^{-\sqrt L}\). For fixed \(m\)
+the chance of one in the last \(m\) ticks is at most \(m/L\).
+At a common command all good sites in the necessary program cone load
+their prescribed seed letters. A healthy facet sees both good clock
+registers and correctly signed seed bits, regardless of older program
+contents. Induction through the succeeding votes gives precisely \(G\)
+on the ideal word at every good site up to observation. The number of
+steps since loading tends to infinity in probability, jointly for a
+fixed finite list. These are comparisons to the commands before any
+exceptional events are discarded.
+
+Here are the identifications needed when two observed lines may share
+a word. In this paragraph all coordinates are physical. Write
+\(z_{\rm ph}\) for the five physical redundancy coordinates and
+\(\Sigma z_{\rm ph}\) for their sum. At time \(\tau\) the index of
+a seed word is
+\begin{equation}\label{word}
+ \left(\sigma,a-2\tau,x,y,r,v,w,\ u\bmod2,\
+   (\Sigma z_{\rm ph}+d+e+\tau)\bmod2\right).
+\end{equation}
+The word itself is indexed by the absolute \(u\) positions on that coset.
+In particular, the last entry is the seed space-time class. Trace different
+observation dates to a common date, enlarging the line intervals by
+bounded amounts. Equal indices give the same seed signs and the same
+commands throughout the common history. Indeed for the \(B\) class add
+\(x+y+r+w+u\) to the sum in \eqref{word}, with the same value modulo
+two, and the header indices \(a,v\) then agree. Distinct word indices
+use disjoint, independent seed inputs. They can share commands, but all
+commands are independent of all seed words. Recenter the moving plane
+indices at the observation date. A time shift only relabels independent
+planes and possibly interchanges the two identically distributed classes.
+
+\begin{lem}[The input and the limiting choice]\label{independence}
+Let \(Y\) be the iid row of raw bit blocks and \(f\) its letterwise
+decoding. As \(m\) tends to infinity the joint law of
+\((Y,G^m f(Y))\) tends to the product of the law of \(Y\) and \(\nu\)
+in \eqref{target}.
+\end{lem}
+\begin{proof}
+Every subsequential limit is shift invariant, and its second coordinate
+is almost surely one of the two constant rows by
+Theorem~\ref{noiseless}. Conditional on either constant, the input law
+is shift invariant. The two conditional laws average to the original
+ergodic law, so extremality forces both to equal it. Compactness now
+gives joint convergence, including the unused information in each block.
+\end{proof}
+
+Condition on the command fields and multiply the joint laws for the
+distinct words. The minimum elapsed time tends to infinity in probability,
+so Lemma~\ref{independence} applies after averaging over those times.
+For a bounded time difference the chance of an intervening command tends
+to zero, and the limiting constant rows are fixed. We obtain independent
+Bernoulli\((\theta)\) choices, one per index \eqref{word}, independent
+also of every fixed window of the sign fields. The plus histories before
+multiplication are independent of these signs and calculations. This
+proves joint convergence with the physical comparison sources, even
+when the observation includes the input spins themselves.
+
+\subsection{The limiting clock}
+
+On the stationary signs, evaluate all directed calculations of
+Section~\ref{clock} and fill every rectangle with its prescribed labels.
+This makes sense simultaneously at every site and date almost surely.
+Each specified \(U\) is positive, the relevant markers and edges are at
+finite distances, and the sweeps in \eqref{sweeps} have finite depth.
+This includes intermediate tape states at unguarded positions, because
+the last \(C\) marker initialized the whole row. The lottery registers
+continue to move. The filled occupation obeys the ideal instruction both
+on a renewal and between renewals.
+
+For any fixed finite window truncate the required searches and directed
+depths at finite bounds with arbitrarily small probability loss. At
+large \(t\) its finitely many words lie above the band in \eqref{band}
+with probability tending to one. The recent success argument and the
+directed evaluations therefore identify the computed clock and work
+on all good points of the window. The truncations also allow the joint
+input convergence just proved to be used with the whole list of these
+ideal fields. The limiting ideal program assigns its constant choice
+along each transported word. Together with full occupation it solves
+the deterministic instructions with the sign inputs.
+
+\subsection{A finite experiment in the past}
+
+Fix a finite observation \(F\) at date zero in recentered coordinates.
+For depth \(n\) let \(Q_n^F\) be the law obtained by the following
+experiment on its backward cone.
+\begin{enumerate}
+\item Use stationary staggered histories on all needed planes with their
+independent signs. Retain the actual spins with their thermal fluctuations
+at every date, including the bottom.
+\item At date \(-n\) put only the \emph{computing} registers at the
+ideal clock, work and constant program values described above.
+\item From then on run the physical instructions with the actual source
+reads and independent private replacements.
+\end{enumerate}
+These laws do not depend on the choice of time origin. For all depths
+use the same two-sided source histories, choices and private noise.
+Let \(h_F(n)\) bound the probability of a path of adjacent bad points
+from \(F\) back to depth \(n\), allowing every dependency of a computing
+register. By Lemma~\ref{sparse} and summation over \(F\) we have an
+effective \(h_F(n)\to0\). Use the least past bad field here.
+
+\begin{prop}[Comparison at fixed depth]\label{depth}
+If \(P_t^F\) is the actual marginal at age \(t\), then
+\begin{align}
+ \norm{Q_m^F-Q_n^F}_{\TV}&\le h_F(n) \quad(m>n),\label{cauchy}\\
+ \limsup_{t\to\infty}\norm{P_t^F-Q_n^F}_{\TV}&\le h_F(n).
+ \label{limsup}
+\end{align}
+\end{prop}
+\begin{proof}
+Both depth experiments agree with the limiting ideal computing values
+at every good point in their overlap. At the shallower bottom this
+holds by initialization for one and induction for the other. The
+induction uses healthy facets, including their enlargement for
+occupation. At a disagreement the sources and private draws coincide,
+so some earlier computing input must disagree unless we are at the
+bottom. Iterating gives a path entirely through bad points, proving
+\eqref{cauchy}.
+
+For \eqref{limsup} fix \(n\) first. Couple the recent sources as in
+Section~\ref{layout}. Use a modified depth experiment with the same
+ideal clock at its bottom but the \emph{finite-age} program values
+obtained from the most recent comparison commands. Use arbitrary defaults
+when those commands are missing. With probability tending to one the
+commands exist for all necessary lines, and none occurs inside the
+fixed cone, the latter exception costing \(O_F((n+1)^{c}/L)\) for
+some fixed \(c\). Thus the ideal continuation inside the cone uses
+\(G\) without a reset. Outside exceptions of probability tending to
+zero, the actual computation agrees with those ideal values at every
+good point in the cone by Proposition~\ref{commands} and the fixed-window
+clock argument. The modified experiment agrees on good points by
+induction from its bottom.
+
+Use comparison faults on the recent interval and private faults alone
+earlier. A disagreement again requires a path back to the bottom.
+The unconditional path bound is the same \(h_F(n)\), since the fault
+estimate and starting-time bound are uniform. The total comparison
+cost is therefore at most \(h_F(n)+o(1)\). For this fixed \(n\) the
+modified experiment converges to \(Q_n^F\) by the joint convergence
+with the input and the finite truncations of the clock searches.
+The independent private draws can be included throughout. This proves
+\eqref{limsup}.
+\end{proof}
+
+Take the time limit with depth fixed and then let depth grow.
+Equations \eqref{cauchy} and \eqref{limsup} give ordinary convergence of
+every full finite marginal to \(\lim_n Q_n^F\). The limits are consistent
+since the actual marginals are. The finite-range product kernel maps
+cylinder functions to cylinder functions, so the limiting law \(\mu\)
+is stationary. Spatial translation invariance holds already at every
+finite date.
